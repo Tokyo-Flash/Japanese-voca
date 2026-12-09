@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>일본어 단어장 · Japanese Vocab</title>
   <meta name="description" content="연관 주제별로 묶어 보는 일본어 단어장. 한자·가타카나(히라가나)와 한국어 뜻을 한눈에 학습합니다." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="lVM3pWuEcfrztRC3gtB-I_K-XL2TiiXlfY2x2NL_46o" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="일본어 단어장 · Japanese Vocab" />
+  <meta property="og:description" content="연관 주제별로 묶어 보는 일본어 단어장. 한자·가타카나(히라가나)와 한국어 뜻을 한눈에 학습합니다." />
+  <meta property="og:url" content="https://tokyo-flash.github.io/Japanese-voca/" />
+  <link rel="canonical" href="https://tokyo-flash.github.io/Japanese-voca/" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -16,8 +24,9 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
-      --accent-soft: #f0fdf4;
-      --accent-text: #15803d;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --ok: #15803d;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --radius: 14px;
     }
@@ -47,13 +56,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .brand h1 {
@@ -69,13 +72,15 @@
       margin: 2px 0 0;
     }
 
-    .study-controls {
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
 
-    .toggle-btn {
+    .toggle-btn,
+    .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -88,7 +93,8 @@
       transition: all 0.15s ease;
     }
 
-    .toggle-btn:hover {
+    .toggle-btn:hover,
+    .btn:hover {
       background: var(--surface-muted);
     }
 
@@ -96,6 +102,139 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-soft);
+    }
+
+    .sync-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-status.ok {
+      color: var(--ok);
+    }
+
+    .sync-status.error {
+      color: var(--danger);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .input-with-mic {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .input,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus,
+    select:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .mic-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mic-btn:hover {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+    }
+
+    .mic-btn.listening {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: var(--danger);
     }
 
     .toolbar {
@@ -211,7 +350,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       transition: transform 0.12s ease, border-color 0.12s ease;
       cursor: pointer;
     }
@@ -226,6 +365,7 @@
       flex-direction: column;
       gap: 2px;
       min-width: 0;
+      flex: 1;
     }
 
     .jp-main {
@@ -247,13 +387,19 @@
       color: var(--text-muted);
     }
 
+    .right-side {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      max-width: 48%;
+    }
+
     .ko-side {
       text-align: right;
       font-size: 0.94rem;
       font-weight: 600;
       color: #334155;
-      flex-shrink: 0;
-      max-width: 44%;
       word-break: keep-all;
     }
 
@@ -284,8 +430,75 @@
       border-radius: var(--radius);
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (max-width: 680px) {
-      .word-grid {
+      .word-grid,
+      .add-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -300,11 +513,55 @@
           <p class="brand-sub">왼쪽은 한자/가타카나(히라가나), 오른쪽은 한국어 뜻</p>
         </div>
       </div>
-      <div class="study-controls">
+      <div class="header-actions">
+        <span class="sync-status" id="syncStatus"></span>
         <button type="button" class="toggle-btn" id="hideReadingBtn">발음 가리기</button>
         <button type="button" class="toggle-btn" id="hideMeaningBtn">뜻 가리기</button>
+        <button type="button" class="btn" id="adminBtn">🔒 관리자</button>
+        <button type="button" class="btn" id="logoutBtn" hidden>로그아웃</button>
       </div>
     </header>
+
+    <section class="panel" id="addPanel" hidden>
+      <h2 class="panel-title">➕ 새 단어 추가 (키보드 · 음성 입력)</h2>
+      <form id="addWordForm" class="add-grid">
+        <div class="field">
+          <label for="partInput">파트</label>
+          <select id="partInput">
+            <option value="greetings">👋 인사 · 안부 · 일상</option>
+            <option value="emotions">💬 감정 · 기분 · 리액션</option>
+            <option value="descriptions">✨ 상태 · 묘사 · 사람</option>
+            <option value="actions">📚 행동 · 공부 · 일상 단어</option>
+            <option value="grammar">🧩 조사 · 문법 · 자주 쓰는 표현</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="readingInput">발음 (히라가나, 선택)</label>
+          <input type="text" class="input" id="readingInput" placeholder="예: たべる" />
+        </div>
+        <div class="field">
+          <label for="mainInput">일본어 (한자/가타카나)</label>
+          <div class="input-with-mic">
+            <input type="text" class="input" id="mainInput" placeholder="예: 食べる" required />
+            <button type="button" class="mic-btn" id="micJpBtn" title="일본어 음성 입력">🎤 일본어</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="koInput">한국어 뜻</label>
+          <div class="input-with-mic">
+            <input type="text" class="input" id="koInput" placeholder="예: 먹다" required />
+            <button type="button" class="mic-btn" id="micKoBtn" title="한국어 음성 입력">🎤 한국어</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="noteInput">메모 (선택)</label>
+          <input type="text" class="input" id="noteInput" placeholder="예: 회화 예문이나 참고 사항" />
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary">단어 추가하기</button>
+        </div>
+      </form>
+    </section>
 
     <div class="toolbar">
       <div class="search-row">
@@ -317,130 +574,302 @@
     <main id="wordContainer"></main>
   </div>
 
+  <div class="modal-backdrop" id="adminModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔐 관리자 잠금 해제</h3>
+        <button type="button" class="btn btn-sm" id="closeAdminModalBtn">닫기</button>
+      </div>
+      <form id="adminForm">
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0;">
+          관리자 비밀번호를 입력하면 단어를 추가·삭제해 GitHub에 동기화할 수 있습니다.
+        </p>
+        <div class="field">
+          <label for="adminPasswordInput">관리자 비밀번호</label>
+          <input type="password" class="input" id="adminPasswordInput" placeholder="비밀번호 입력" autocomplete="current-password" required />
+        </div>
+        <div class="error-msg" id="adminErrorMsg"></div>
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="submit" class="btn btn-primary">잠금 해제</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
     (function () {
-      const PARTS = [
-        {
-          id: 'greetings',
-          title: '👋 인사 · 안부 · 일상',
-          items: [
-            { main: '行ってらっしゃい', reading: 'いってらっしゃい', ko: '다녀와' },
-            { main: '行ってきます', reading: 'いってきます', ko: '다녀오겠습니다' },
-            { main: 'ただいま！', reading: '', ko: '다녀왔습니다!' },
-            { main: 'おかえり', reading: '', ko: '어서 와' },
-            { main: 'おやすみ', reading: '', ko: '잘 자' },
-            { main: '眠れた？', reading: 'ねむれた？', ko: '잘 잤어?' },
-            { main: 'ぼくの夢を見てね', reading: 'ぼくのゆめをみてね', ko: '내 꿈 꿔' },
-            { main: '頑張って', reading: 'がんばって', ko: '힘내' },
-            { main: 'がんばれ', reading: '', ko: '힘내라' },
-            { main: '後でね', reading: 'あとでね', ko: '이따 봐' },
-            { main: '久しぶり', reading: 'ひさしぶり', ko: '오랜만' },
-            { main: '〜ちゃん', reading: '', ko: '~짱 (애칭)' }
-          ]
-        },
-        {
-          id: 'emotions',
-          title: '💬 감정 · 기분 · 리액션',
-          items: [
-            { main: '会いたい', reading: 'あいたい', ko: '보고 싶다' },
-            { main: '嬉しい', reading: 'うれしい', ko: '기쁘다' },
-            { main: '悲しい', reading: 'かなしい', ko: '슬프다' },
-            { main: '幸せだ', reading: 'しあわせだ', ko: '행복하다' },
-            { main: '恥ずかしい', reading: 'はずかしい', ko: '부끄럽다' },
-            { main: '照れる', reading: 'てれる', ko: '쑥스럽다', note: '더 귀엽게: 照れちゃう(てれちゃう)' },
-            { main: 'ときめいた', reading: '', ko: '설렜다' },
-            { main: 'ドキドキ', reading: 'どきどき', ko: '두근두근 (심장 뛰는 느낌)' },
-            { main: 'ワクワク', reading: 'わくわく', ko: '두근두근 (설레고 기대되는)' },
-            { main: '胸キュン', reading: 'むねきゅん', ko: '심쿵' },
-            { main: '楽しみだ', reading: 'たのしみだ', ko: '기대되다' },
-            { main: '拗ねる', reading: 'すねる', ko: '삐지다' },
-            { main: 'よかった', reading: '', ko: '다행이다' },
-            { main: '平気', reading: 'へいき', ko: '괜찮아 (아무렇지 않아)' },
-            { main: 'ひどいよ', reading: '', ko: '너무해' },
-            { main: 'それな', reading: '', ko: '그렇구나 (맞아 맞아)' },
-            { main: 'そうかな', reading: '', ko: '그런가' },
-            { main: 'いいよん', reading: '', ko: '응 (좋아)' },
-            { main: 'いえ', reading: '', ko: '아니' }
-          ]
-        },
-        {
-          id: 'descriptions',
-          title: '✨ 상태 · 묘사 · 사람',
-          items: [
-            { main: '綺麗', reading: 'きれい', ko: '예쁘다 / 깨끗하다' },
-            { main: 'いい / よし', reading: '', ko: '좋다' },
-            { main: '面白い', reading: 'おもしろい', ko: '재미있다 (흥미롭다)' },
-            { main: '楽しい', reading: 'たのしい', ko: '재미있다 (즐겁다)' },
-            { main: '難しい', reading: 'むずかしい', ko: '어렵다' },
-            { main: '寒い', reading: 'さむい', ko: '춥다' },
-            { main: 'お腹いっぱい', reading: 'おなかいっぱい', ko: '배부르다' },
-            { main: '眠い', reading: 'ねむい', ko: '졸리다' },
-            { main: '酔う', reading: 'よう', ko: '취하다' },
-            { main: '天才', reading: 'てんさい', ko: '천재' },
-            { main: '賢い', reading: 'かしこい', ko: '똑똑하다' },
-            { main: 'うまい', reading: '', ko: '잘한다 / 맛있다' },
-            { main: 'うさぎ', reading: '', ko: '토끼' }
-          ]
-        },
-        {
-          id: 'actions',
-          title: '📚 행동 · 공부 · 일상 단어',
-          items: [
-            { main: '眠る', reading: 'ねむる', ko: '잠자다' },
-            { main: '勉強', reading: 'べんきょう', ko: '공부' },
-            { main: '習った', reading: 'ならった', ko: '배웠다' },
-            { main: '覚えた', reading: 'おぼえた', ko: '외웠다 / 기억했다' },
-            { main: '知りたい', reading: 'しりたい', ko: '궁금하다 (알고 싶다)' },
-            { main: '悩む', reading: 'なやむ', ko: '고민하다' },
-            { main: 'ゴロゴロ', reading: 'ごろごろ', ko: '뒹굴뒹굴' },
-            { main: '電話', reading: 'でんわ', ko: '전화' },
-            { main: '写真', reading: 'しゃしん', ko: '사진' },
-            { main: '薬', reading: 'くすり', ko: '약' },
-            { main: '冗談', reading: 'じょうだん', ko: '농담' }
-          ]
-        },
-        {
-          id: 'grammar',
-          title: '🧩 조사 · 문법 · 자주 쓰는 표현',
-          items: [
-            { main: '今', reading: 'いま', ko: '지금' },
-            { main: '何', reading: 'なに / なん', ko: '뭐, 무엇' },
-            { main: '本当に', reading: 'ほんとうに', ko: '정말로', note: '구어: ほんとに' },
-            { main: 'よく', reading: '', ko: '잘 / 자주' },
-            { main: 'もっと', reading: '', ko: '더 (비교급)' },
-            { main: '〜ほうが', reading: '', ko: '~쪽이 더' },
-            { main: '〜すぎる / 〜すぎて', reading: '', ko: '너무 ~하다 / 너무 ~해서', note: '예: 可愛すぎる(かわいすぎる)' },
-            { main: '〜かった', reading: '', ko: '~했다 (형용사 과거형)' },
-            { main: '〜する', reading: '', ko: '~하다' },
-            { main: '〜してるの', reading: '', ko: '~하고 있어' },
-            { main: '〜に', reading: '', ko: '~한테 / ~에' },
-            { main: '〜が', reading: '', ko: '~가' },
-            { main: '〜は', reading: '〜わ (발음)', ko: '~는' },
-            { main: '〜と', reading: '', ko: '~랑 / ~와' },
-            { main: '〜の', reading: '', ko: '~의' },
-            { main: '〜を', reading: '', ko: '~를' },
-            { main: '〜も', reading: '', ko: '~도' }
-          ]
-        }
+      const OWNER = 'Tokyo-Flash';
+      const REPO = 'Japanese-voca';
+      const FILE_PATH = 'data.json';
+      const CONTENTS_URL = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
+      const TOKEN_KEY = 'japanese_voca_admin_token_v1';
+      const ADMIN_BOX = {"salt":"IrwvNdJ17KR1Pt/VyCOZKg==","iv":"MR8KouSVL6rzso7+","data":"zipzRmj5chAQtsY6SK8foIYNBjp2E8rZoX6O+yb2c4Ru3X78A1TRm/JgEwmVk9utWry1IqYD+US+5jDsT5rSymwE04QfuDzkN6ng5H400NwVh5+0RMMpVYuuorluvQFS9C2Xt5ZLiOCVzffIZw==","iterations":250000};
+
+      const PART_DEFS = [
+        { id: 'greetings', title: '👋 인사 · 안부 · 일상' },
+        { id: 'emotions', title: '💬 감정 · 기분 · 리액션' },
+        { id: 'descriptions', title: '✨ 상태 · 묘사 · 사람' },
+        { id: 'actions', title: '📚 행동 · 공부 · 일상 단어' },
+        { id: 'grammar', title: '🧩 조사 · 문법 · 자주 쓰는 표현' }
       ];
+
+      let words = [];
+      let lastSavedWords = [];
+      let fileSha = null;
+      let adminToken = '';
+      let isAdmin = false;
+      let dataLoaded = false;
+      let isLoadingData = true;
+      let loadError = '';
+      let syncing = false;
+      let commitQueued = false;
+      let queuedLabel = '';
 
       let activePart = 'all';
       let hideReading = false;
       let hideMeaning = false;
       let query = '';
+      let toastTimer = null;
+      let syncStatusTimer = null;
+
+      function b64ToBytes(b64) {
+        const bin = window.atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function decryptAdminBox(password) {
+        const subtle = window.crypto && window.crypto.subtle;
+        if (!subtle) throw new Error('이 브라우저는 암호 해제를 지원하지 않습니다.');
+        const baseKey = await subtle.importKey(
+          'raw',
+          new TextEncoder().encode(password),
+          { name: 'PBKDF2' },
+          false,
+          ['deriveKey']
+        );
+        const key = await subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64ToBytes(ADMIN_BOX.salt), iterations: ADMIN_BOX.iterations, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        try {
+          const plain = await subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(ADMIN_BOX.iv) }, key, b64ToBytes(ADMIN_BOX.data));
+          return new TextDecoder().decode(plain);
+        } catch (e) {
+          throw new Error('비밀번호가 올바르지 않습니다.');
+        }
+      }
+
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+      function safeRemoveStorage(key) {
+        try { window.localStorage.removeItem(key); } catch (e) {}
+      }
 
       function escapeHtml(str) {
-        return String(str)
+        return String(str || '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
 
+      function utf8ToBase64(text) {
+        const bytes = new TextEncoder().encode(text);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return window.btoa(binary);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function setSyncStatus(state, detail) {
+        const el = document.getElementById('syncStatus');
+        clearTimeout(syncStatusTimer);
+        el.classList.remove('ok', 'error');
+        el.textContent = '';
+        if (state === 'syncing') {
+          el.textContent = '동기화 중...';
+        } else if (state === 'done') {
+          el.textContent = 'GitHub 저장 완료!';
+          el.classList.add('ok');
+          syncStatusTimer = setTimeout(() => {
+            el.textContent = '';
+            el.classList.remove('ok');
+          }, 4000);
+        } else if (state === 'error') {
+          el.textContent = `저장 실패: ${detail || '오류'} `;
+          el.classList.add('error');
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'btn btn-sm';
+          retry.id = 'retrySyncBtn';
+          retry.textContent = '다시 저장';
+          el.appendChild(retry);
+        }
+      }
+
+      function authHeaders(extra) {
+        const headers = Object.assign({ Accept: 'application/vnd.github+json' }, extra || {});
+        if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
+        return headers;
+      }
+
+      async function fetchDataFromApi() {
+        const res = await fetch(`${CONTENTS_URL}?t=${Date.now()}`, {
+          headers: authHeaders({ Accept: 'application/vnd.github.raw+json' }),
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        return res.json();
+      }
+
+      async function fetchDataFromPages() {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`data.json ${res.status}`);
+        return res.json();
+      }
+
+      async function fetchRemoteSha() {
+        const res = await fetch(`${CONTENTS_URL}?t=${Date.now()}`, {
+          headers: authHeaders(),
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`SHA 조회 실패 (${res.status})`);
+        const data = await res.json();
+        fileSha = data.sha || null;
+        return fileSha;
+      }
+
+      async function pushWordsToGitHub() {
+        if (!adminToken) throw new Error('관리자 토큰이 없습니다.');
+        const content = utf8ToBase64(JSON.stringify(words, null, 2) + '\n');
+        const send = (sha) =>
+          fetch(CONTENTS_URL, {
+            method: 'PUT',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              message: `단어장 동기화 (${words.length}개)`,
+              content,
+              branch: 'main',
+              ...(sha ? { sha } : {})
+            })
+          });
+
+        let sha = fileSha || (await fetchRemoteSha());
+        let res = await send(sha);
+        if (res.status === 409) {
+          sha = await fetchRemoteSha();
+          res = await send(sha);
+        }
+        if (!res.ok) {
+          let detail = `HTTP ${res.status}`;
+          try {
+            const err = await res.json();
+            if (err && err.message) detail = `${res.status} · ${err.message}`;
+          } catch (e) {}
+          throw new Error(detail);
+        }
+        const data = await res.json();
+        if (data && data.content && data.content.sha) fileSha = data.content.sha;
+        return data;
+      }
+
+      async function commitToGitHub(label) {
+        renderWords();
+        if (!isAdmin) {
+          showToast('관리자 잠금 해제 후 추가·삭제할 수 있습니다.');
+          return false;
+        }
+        if (!dataLoaded) {
+          showToast('단어장을 불러오지 못해 저장할 수 없습니다.');
+          return false;
+        }
+        if (syncing) {
+          commitQueued = true;
+          queuedLabel = label;
+          return true;
+        }
+        syncing = true;
+        updateAdminUi();
+        setSyncStatus('syncing');
+        try {
+          await pushWordsToGitHub();
+          lastSavedWords = JSON.parse(JSON.stringify(words));
+          setSyncStatus('done');
+          showToast(`${label} · 저장 완료!`);
+          return true;
+        } catch (err) {
+          setSyncStatus('error', err && err.message ? err.message : '오류');
+          showToast(`저장 실패: ${err && err.message ? err.message : '오류'}`);
+          return false;
+        } finally {
+          syncing = false;
+          updateAdminUi();
+          if (commitQueued) {
+            const nextLabel = queuedLabel || '단어장 동기화';
+            commitQueued = false;
+            queuedLabel = '';
+            commitToGitHub(nextLabel);
+          }
+        }
+      }
+
+      async function loadWords() {
+        isLoadingData = true;
+        loadError = '';
+        renderWords();
+        try {
+          let raw;
+          try {
+            raw = await fetchDataFromApi();
+          } catch (e) {
+            raw = await fetchDataFromPages();
+          }
+          if (!Array.isArray(raw)) throw new Error('단어 목록 형식이 올바르지 않습니다.');
+          words = raw;
+          lastSavedWords = JSON.parse(JSON.stringify(words));
+          dataLoaded = true;
+          if (isAdmin) fetchRemoteSha().catch(() => {});
+        } catch (err) {
+          loadError = err && err.message ? err.message : '불러오기 실패';
+          dataLoaded = false;
+        } finally {
+          isLoadingData = false;
+          renderWords();
+        }
+      }
+
+      function updateAdminUi() {
+        document.getElementById('addPanel').hidden = !isAdmin;
+        document.getElementById('logoutBtn').hidden = !isAdmin;
+        const btn = document.getElementById('adminBtn');
+        btn.textContent = !isAdmin ? '🔒 관리자' : syncing ? '🔓 관리자 (저장 중)' : '🔓 관리자';
+        renderWords();
+      }
+
       function renderTabs() {
         const tabsEl = document.getElementById('partTabs');
         const allBtn = `<button type="button" class="part-tab ${activePart === 'all' ? 'active' : ''}" data-part="all">전체</button>`;
-        const partBtns = PARTS.map(
+        const partBtns = PART_DEFS.map(
           (p) => `<button type="button" class="part-tab ${activePart === p.id ? 'active' : ''}" data-part="${p.id}">${escapeHtml(p.title)}</button>`
         ).join('');
         tabsEl.innerHTML = allBtn + partBtns;
@@ -448,18 +877,28 @@
 
       function matchesQuery(item, q) {
         if (!q) return true;
-        const text = `${item.main} ${item.reading} ${item.ko} ${item.note || ''}`.toLowerCase();
-        return text.includes(q);
+        return `${item.main} ${item.reading} ${item.ko} ${item.note || ''}`.toLowerCase().includes(q);
       }
 
       function renderWords() {
-        const q = query.trim().toLowerCase();
         const container = document.getElementById('wordContainer');
+        if (isLoadingData) {
+          document.getElementById('countBadge').textContent = '불러오는 중';
+          container.innerHTML = '<div class="empty-state">단어장을 불러오는 중입니다…</div>';
+          return;
+        }
+        if (loadError) {
+          document.getElementById('countBadge').textContent = '0개';
+          container.innerHTML = `<div class="empty-state">불러오지 못했습니다.<br><small>${escapeHtml(loadError)}</small></div>`;
+          return;
+        }
+
+        const q = query.trim().toLowerCase();
         let totalShown = 0;
 
-        const sections = PARTS.filter((p) => activePart === 'all' || p.id === activePart)
+        const sections = PART_DEFS.filter((p) => activePart === 'all' || p.id === activePart)
           .map((part) => {
-            const matched = part.items.filter((item) => matchesQuery(item, q));
+            const matched = words.filter((w) => w.part === part.id && matchesQuery(w, q));
             if (matched.length === 0) return '';
             totalShown += matched.length;
 
@@ -469,13 +908,19 @@
                   ? ` <span class="jp-reading ${hideReading ? 'masked' : ''}">(${escapeHtml(item.reading)})</span>`
                   : '';
                 const noteHtml = item.note ? `<div class="jp-note">${escapeHtml(item.note)}</div>` : '';
+                const deleteBtnHtml = isAdmin
+                  ? `<button type="button" class="btn btn-sm btn-danger delete-word-btn" data-id="${escapeHtml(item.id)}">삭제</button>`
+                  : '';
                 return `
                   <div class="word-card" title="눌러서 가린 부분 확인하기">
                     <div class="jp-side">
                       <div class="jp-main">${escapeHtml(item.main)}${readingHtml}</div>
                       ${noteHtml}
                     </div>
-                    <div class="ko-side ${hideMeaning ? 'masked' : ''}">${escapeHtml(item.ko)}</div>
+                    <div class="right-side">
+                      <div class="ko-side ${hideMeaning ? 'masked' : ''}">${escapeHtml(item.ko)}</div>
+                      ${deleteBtnHtml}
+                    </div>
                   </div>
                 `;
               })
@@ -495,8 +940,81 @@
           .join('');
 
         document.getElementById('countBadge').textContent = `${totalShown}개`;
-        container.innerHTML = sections || '<div class="empty-state">검색 조건에 맞는 단어가 없어요.</div>';
+        container.innerHTML = sections || '<div class="empty-state">조건에 맞는 단어가 없어요.</div>';
       }
+
+      // 음성 인식 (Web Speech API)
+      function startVoiceInput(lang, targetInputEl, btnEl) {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          showToast('이 브라우저는 음성 인식을 지원하지 않습니다. (Safari/Chrome 권장)');
+          return;
+        }
+        const rec = new SpeechRec();
+        rec.lang = lang;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+
+        const origText = btnEl.textContent;
+        btnEl.classList.add('listening');
+        btnEl.textContent = '듣는 중...';
+
+        rec.onresult = (event) => {
+          const transcript = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript.trim() : '';
+          if (transcript) {
+            targetInputEl.value = transcript;
+            showToast(`인식됨: ${transcript}`);
+          }
+        };
+        rec.onerror = (event) => {
+          showToast(`음성 인식 오류 (${event.error || '권한 확인'})`);
+        };
+        rec.onend = () => {
+          btnEl.classList.remove('listening');
+          btnEl.textContent = origText;
+        };
+        try {
+          rec.start();
+        } catch (e) {
+          btnEl.classList.remove('listening');
+          btnEl.textContent = origText;
+        }
+      }
+
+      document.getElementById('micJpBtn').addEventListener('click', (e) => {
+        startVoiceInput('ja-JP', document.getElementById('mainInput'), e.currentTarget);
+      });
+
+      document.getElementById('micKoBtn').addEventListener('click', (e) => {
+        startVoiceInput('ko-KR', document.getElementById('koInput'), e.currentTarget);
+      });
+
+      document.getElementById('addWordForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isAdmin) return;
+        const part = document.getElementById('partInput').value;
+        const main = document.getElementById('mainInput').value.trim();
+        const reading = document.getElementById('readingInput').value.trim();
+        const ko = document.getElementById('koInput').value.trim();
+        const note = document.getElementById('noteInput').value.trim();
+        if (!main || !ko) {
+          showToast('일본어 단어와 한국어 뜻을 입력해 주세요.');
+          return;
+        }
+        words.unshift({
+          id: 'jv_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+          part,
+          main,
+          reading,
+          ko,
+          note
+        });
+        document.getElementById('mainInput').value = '';
+        document.getElementById('readingInput').value = '';
+        document.getElementById('koInput').value = '';
+        document.getElementById('noteInput').value = '';
+        commitToGitHub(`"${main}" 추가`);
+      });
 
       document.getElementById('partTabs').addEventListener('click', (e) => {
         const btn = e.target.closest('.part-tab');
@@ -523,14 +1041,77 @@
         renderWords();
       });
 
-      document.getElementById('wordContainer').addEventListener('click', (e) => {
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#retrySyncBtn')) {
+          commitToGitHub('다시 저장');
+          return;
+        }
+        const delBtn = e.target.closest('.delete-word-btn');
+        if (delBtn) {
+          e.stopPropagation();
+          if (!isAdmin) return;
+          const id = delBtn.dataset.id;
+          const target = words.find((w) => w.id === id);
+          if (!target) return;
+          if (!window.confirm(`'${target.main}' 단어를 삭제할까요?`)) return;
+          words = words.filter((w) => w.id !== id);
+          commitToGitHub(`"${target.main}" 삭제`);
+          return;
+        }
         const card = e.target.closest('.word-card');
-        if (!card) return;
-        card.classList.toggle('revealed');
+        if (card) {
+          card.classList.toggle('revealed');
+        }
       });
 
+      // 관리자 모달
+      document.getElementById('adminBtn').addEventListener('click', () => {
+        document.getElementById('adminErrorMsg').textContent = '';
+        document.getElementById('adminModalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
+      });
+      document.getElementById('closeAdminModalBtn').addEventListener('click', () => {
+        document.getElementById('adminModalBackdrop').classList.remove('open');
+      });
+      document.getElementById('adminModalBackdrop').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+      });
+      document.getElementById('adminForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pw = document.getElementById('adminPasswordInput').value;
+        const errEl = document.getElementById('adminErrorMsg');
+        errEl.textContent = '';
+        try {
+          const token = await decryptAdminBox(pw);
+          adminToken = token;
+          isAdmin = true;
+          safeSetStorage(TOKEN_KEY, token);
+          document.getElementById('adminPasswordInput').value = '';
+          document.getElementById('adminModalBackdrop').classList.remove('open');
+          updateAdminUi();
+          await loadWords();
+          showToast('관리자 모드로 연결되었습니다.');
+        } catch (err) {
+          errEl.textContent = err && err.message ? err.message : '잠금 해제 실패';
+        }
+      });
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        adminToken = '';
+        isAdmin = false;
+        safeRemoveStorage(TOKEN_KEY);
+        setSyncStatus('idle');
+        updateAdminUi();
+        showToast('로그아웃했습니다.');
+      });
+
+      const savedToken = safeGetStorage(TOKEN_KEY);
+      if (savedToken) {
+        adminToken = savedToken;
+        isAdmin = true;
+      }
       renderTabs();
-      renderWords();
+      updateAdminUi();
+      loadWords();
     })();
   </script>
 </body>
