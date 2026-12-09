@@ -368,6 +368,35 @@
       flex: 1;
     }
 
+    .jp-main-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+    }
+
     .jp-main {
       font-size: 1.03rem;
       font-weight: 700;
@@ -532,7 +561,12 @@
             <option value="emotions">💬 감정 · 기분 · 리액션</option>
             <option value="descriptions">✨ 상태 · 묘사 · 사람</option>
             <option value="actions">📚 행동 · 공부 · 일상 단어</option>
+            <option value="food">🍽️ 음식 · 카페 · 식당</option>
+            <option value="shopping">🛍️ 쇼핑 · 돈 · 물건</option>
+            <option value="travel">🚆 교통 · 길찾기 · 여행</option>
+            <option value="time_place">🕒 시간 · 날짜 · 장소</option>
             <option value="grammar">🧩 조사 · 문법 · 자주 쓰는 표현</option>
+            <option value="etc">📦 기타 · 새 단어</option>
           </select>
         </div>
         <div class="field">
@@ -574,6 +608,20 @@
     <main id="wordContainer"></main>
   </div>
 
+  <div class="modal-backdrop" id="deleteModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🗑️ 단어 삭제</h3>
+        <button type="button" class="btn btn-sm" id="closeDeleteModalBtn">닫기</button>
+      </div>
+      <p id="deleteConfirmText" style="font-size: 0.9rem; margin: 0 0 16px;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn" id="cancelDeleteBtn">취소</button>
+        <button type="button" class="btn btn-primary" style="background: var(--danger); border-color: var(--danger);" id="confirmDeleteBtn">삭제</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="adminModalBackdrop">
     <div class="modal">
       <div class="modal-header">
@@ -612,8 +660,14 @@
         { id: 'emotions', title: '💬 감정 · 기분 · 리액션' },
         { id: 'descriptions', title: '✨ 상태 · 묘사 · 사람' },
         { id: 'actions', title: '📚 행동 · 공부 · 일상 단어' },
-        { id: 'grammar', title: '🧩 조사 · 문법 · 자주 쓰는 표현' }
+        { id: 'food', title: '🍽️ 음식 · 카페 · 식당' },
+        { id: 'shopping', title: '🛍️ 쇼핑 · 돈 · 물건' },
+        { id: 'travel', title: '🚆 교통 · 길찾기 · 여행' },
+        { id: 'time_place', title: '🕒 시간 · 날짜 · 장소' },
+        { id: 'grammar', title: '🧩 조사 · 문법 · 자주 쓰는 표현' },
+        { id: 'etc', title: '📦 기타 · 새 단어' }
       ];
+      let pendingDeleteId = null;
 
       let words = [];
       let lastSavedWords = [];
@@ -914,7 +968,10 @@
                 return `
                   <div class="word-card" title="눌러서 가린 부분 확인하기">
                     <div class="jp-side">
-                      <div class="jp-main">${escapeHtml(item.main)}${readingHtml}</div>
+                      <div class="jp-main-row">
+                        <button type="button" class="speak-btn" data-id="${escapeHtml(item.id)}" title="일본어 발음 듣기" aria-label="발음 듣기">🔊</button>
+                        <div class="jp-main">${escapeHtml(item.main)}${readingHtml}</div>
+                      </div>
                       ${noteHtml}
                     </div>
                     <div class="right-side">
@@ -1041,21 +1098,67 @@
         renderWords();
       });
 
+      function speakJapanese(item) {
+        if (!('speechSynthesis' in window)) {
+          showToast('이 브라우저는 음성 재생을 지원하지 않습니다.');
+          return;
+        }
+        let text = (item.reading || item.main || '')
+          .replace(/\(.*?\)/g, '')
+          .replace(/[〜~]/g, '')
+          .split('/')[0]
+          .trim();
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ja-JP';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+
+      function openDeleteModal(target) {
+        pendingDeleteId = target.id;
+        document.getElementById('deleteConfirmText').textContent = `'${target.main}' 단어를 삭제할까요? 삭제 후에는 다시 추가해야 합니다.`;
+        document.getElementById('deleteModalBackdrop').classList.add('open');
+      }
+
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        document.getElementById('deleteModalBackdrop').classList.remove('open');
+      }
+
+      document.getElementById('closeDeleteModalBtn').addEventListener('click', closeDeleteModal);
+      document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+      document.getElementById('deleteModalBackdrop').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeDeleteModal();
+      });
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        if (!isAdmin || !pendingDeleteId) return;
+        const target = words.find((w) => w.id === pendingDeleteId);
+        closeDeleteModal();
+        if (!target) return;
+        words = words.filter((w) => w.id !== target.id);
+        commitToGitHub(`"${target.main}" 삭제`);
+      });
+
       document.addEventListener('click', (e) => {
         if (e.target.closest('#retrySyncBtn')) {
           commitToGitHub('다시 저장');
+          return;
+        }
+        const speakBtn = e.target.closest('.speak-btn');
+        if (speakBtn) {
+          e.stopPropagation();
+          const target = words.find((w) => w.id === speakBtn.dataset.id);
+          if (target) speakJapanese(target);
           return;
         }
         const delBtn = e.target.closest('.delete-word-btn');
         if (delBtn) {
           e.stopPropagation();
           if (!isAdmin) return;
-          const id = delBtn.dataset.id;
-          const target = words.find((w) => w.id === id);
-          if (!target) return;
-          if (!window.confirm(`'${target.main}' 단어를 삭제할까요?`)) return;
-          words = words.filter((w) => w.id !== id);
-          commitToGitHub(`"${target.main}" 삭제`);
+          const target = words.find((w) => w.id === delBtn.dataset.id);
+          if (target) openDeleteModal(target);
           return;
         }
         const card = e.target.closest('.word-card');
