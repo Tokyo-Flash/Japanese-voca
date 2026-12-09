@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일본어 단어장 · Japanese Vocab</title>
+  <meta name="description" content="연관 주제별로 묶어 보는 일본어 단어장. 한자·가타카나(히라가나)와 한국어 뜻을 한눈에 학습합니다." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent-soft: #f0fdf4;
+      --accent-text: #15803d;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .study-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .count-badge {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .part-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .part-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .part-tab:hover {
+      color: var(--text);
+    }
+
+    .part-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .part-section {
+      margin-bottom: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 10px;
+    }
+
+    .part-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .part-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .word-card:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .jp-side {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .jp-main {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .jp-reading {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .jp-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .ko-side {
+      text-align: right;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #334155;
+      flex-shrink: 0;
+      max-width: 44%;
+      word-break: keep-all;
+    }
+
+    .masked {
+      background: var(--surface-muted);
+      color: transparent !important;
+      border-radius: 6px;
+      user-select: none;
+      padding: 1px 6px;
+    }
+
+    .word-card.revealed .masked {
+      background: transparent;
+      color: inherit !important;
+      padding: 0;
+    }
+
+    .word-card.revealed .jp-reading.masked {
+      color: var(--primary) !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 680px) {
+      .word-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>🇯🇵 일본어 단어장</h1>
+          <p class="brand-sub">왼쪽은 한자/가타카나(히라가나), 오른쪽은 한국어 뜻</p>
+        </div>
+      </div>
+      <div class="study-controls">
+        <button type="button" class="toggle-btn" id="hideReadingBtn">발음 가리기</button>
+        <button type="button" class="toggle-btn" id="hideMeaningBtn">뜻 가리기</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="일본어, 히라가나, 한국어 뜻 검색..." />
+        <span class="count-badge" id="countBadge">0개</span>
+      </div>
+      <div class="part-tabs" id="partTabs"></div>
+    </div>
+
+    <main id="wordContainer"></main>
+  </div>
+
+  <script>
+    (function () {
+      const PARTS = [
+        {
+          id: 'greetings',
+          title: '👋 인사 · 안부 · 일상',
+          items: [
+            { main: '行ってらっしゃい', reading: 'いってらっしゃい', ko: '다녀와' },
+            { main: '行ってきます', reading: 'いってきます', ko: '다녀오겠습니다' },
+            { main: 'ただいま！', reading: '', ko: '다녀왔습니다!' },
+            { main: 'おかえり', reading: '', ko: '어서 와' },
+            { main: 'おやすみ', reading: '', ko: '잘 자' },
+            { main: '眠れた？', reading: 'ねむれた？', ko: '잘 잤어?' },
+            { main: 'ぼくの夢を見てね', reading: 'ぼくのゆめをみてね', ko: '내 꿈 꿔' },
+            { main: '頑張って', reading: 'がんばって', ko: '힘내' },
+            { main: 'がんばれ', reading: '', ko: '힘내라' },
+            { main: '後でね', reading: 'あとでね', ko: '이따 봐' },
+            { main: '久しぶり', reading: 'ひさしぶり', ko: '오랜만' },
+            { main: '〜ちゃん', reading: '', ko: '~짱 (애칭)' }
+          ]
+        },
+        {
+          id: 'emotions',
+          title: '💬 감정 · 기분 · 리액션',
+          items: [
+            { main: '会いたい', reading: 'あいたい', ko: '보고 싶다' },
+            { main: '嬉しい', reading: 'うれしい', ko: '기쁘다' },
+            { main: '悲しい', reading: 'かなしい', ko: '슬프다' },
+            { main: '幸せだ', reading: 'しあわせだ', ko: '행복하다' },
+            { main: '恥ずかしい', reading: 'はずかしい', ko: '부끄럽다' },
+            { main: '照れる', reading: 'てれる', ko: '쑥스럽다', note: '더 귀엽게: 照れちゃう(てれちゃう)' },
+            { main: 'ときめいた', reading: '', ko: '설렜다' },
+            { main: 'ドキドキ', reading: 'どきどき', ko: '두근두근 (심장 뛰는 느낌)' },
+            { main: 'ワクワク', reading: 'わくわく', ko: '두근두근 (설레고 기대되는)' },
+            { main: '胸キュン', reading: 'むねきゅん', ko: '심쿵' },
+            { main: '楽しみだ', reading: 'たのしみだ', ko: '기대되다' },
+            { main: '拗ねる', reading: 'すねる', ko: '삐지다' },
+            { main: 'よかった', reading: '', ko: '다행이다' },
+            { main: '平気', reading: 'へいき', ko: '괜찮아 (아무렇지 않아)' },
+            { main: 'ひどいよ', reading: '', ko: '너무해' },
+            { main: 'それな', reading: '', ko: '그렇구나 (맞아 맞아)' },
+            { main: 'そうかな', reading: '', ko: '그런가' },
+            { main: 'いいよん', reading: '', ko: '응 (좋아)' },
+            { main: 'いえ', reading: '', ko: '아니' }
+          ]
+        },
+        {
+          id: 'descriptions',
+          title: '✨ 상태 · 묘사 · 사람',
+          items: [
+            { main: '綺麗', reading: 'きれい', ko: '예쁘다 / 깨끗하다' },
+            { main: 'いい / よし', reading: '', ko: '좋다' },
+            { main: '面白い', reading: 'おもしろい', ko: '재미있다 (흥미롭다)' },
+            { main: '楽しい', reading: 'たのしい', ko: '재미있다 (즐겁다)' },
+            { main: '難しい', reading: 'むずかしい', ko: '어렵다' },
+            { main: '寒い', reading: 'さむい', ko: '춥다' },
+            { main: 'お腹いっぱい', reading: 'おなかいっぱい', ko: '배부르다' },
+            { main: '眠い', reading: 'ねむい', ko: '졸리다' },
+            { main: '酔う', reading: 'よう', ko: '취하다' },
+            { main: '天才', reading: 'てんさい', ko: '천재' },
+            { main: '賢い', reading: 'かしこい', ko: '똑똑하다' },
+            { main: 'うまい', reading: '', ko: '잘한다 / 맛있다' },
+            { main: 'うさぎ', reading: '', ko: '토끼' }
+          ]
+        },
+        {
+          id: 'actions',
+          title: '📚 행동 · 공부 · 일상 단어',
+          items: [
+            { main: '眠る', reading: 'ねむる', ko: '잠자다' },
+            { main: '勉強', reading: 'べんきょう', ko: '공부' },
+            { main: '習った', reading: 'ならった', ko: '배웠다' },
+            { main: '覚えた', reading: 'おぼえた', ko: '외웠다 / 기억했다' },
+            { main: '知りたい', reading: 'しりたい', ko: '궁금하다 (알고 싶다)' },
+            { main: '悩む', reading: 'なやむ', ko: '고민하다' },
+            { main: 'ゴロゴロ', reading: 'ごろごろ', ko: '뒹굴뒹굴' },
+            { main: '電話', reading: 'でんわ', ko: '전화' },
+            { main: '写真', reading: 'しゃしん', ko: '사진' },
+            { main: '薬', reading: 'くすり', ko: '약' },
+            { main: '冗談', reading: 'じょうだん', ko: '농담' }
+          ]
+        },
+        {
+          id: 'grammar',
+          title: '🧩 조사 · 문법 · 자주 쓰는 표현',
+          items: [
+            { main: '今', reading: 'いま', ko: '지금' },
+            { main: '何', reading: 'なに / なん', ko: '뭐, 무엇' },
+            { main: '本当に', reading: 'ほんとうに', ko: '정말로', note: '구어: ほんとに' },
+            { main: 'よく', reading: '', ko: '잘 / 자주' },
+            { main: 'もっと', reading: '', ko: '더 (비교급)' },
+            { main: '〜ほうが', reading: '', ko: '~쪽이 더' },
+            { main: '〜すぎる / 〜すぎて', reading: '', ko: '너무 ~하다 / 너무 ~해서', note: '예: 可愛すぎる(かわいすぎる)' },
+            { main: '〜かった', reading: '', ko: '~했다 (형용사 과거형)' },
+            { main: '〜する', reading: '', ko: '~하다' },
+            { main: '〜してるの', reading: '', ko: '~하고 있어' },
+            { main: '〜に', reading: '', ko: '~한테 / ~에' },
+            { main: '〜が', reading: '', ko: '~가' },
+            { main: '〜は', reading: '〜わ (발음)', ko: '~는' },
+            { main: '〜と', reading: '', ko: '~랑 / ~와' },
+            { main: '〜の', reading: '', ko: '~의' },
+            { main: '〜を', reading: '', ko: '~를' },
+            { main: '〜も', reading: '', ko: '~도' }
+          ]
+        }
+      ];
+
+      let activePart = 'all';
+      let hideReading = false;
+      let hideMeaning = false;
+      let query = '';
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById('partTabs');
+        const allBtn = `<button type="button" class="part-tab ${activePart === 'all' ? 'active' : ''}" data-part="all">전체</button>`;
+        const partBtns = PARTS.map(
+          (p) => `<button type="button" class="part-tab ${activePart === p.id ? 'active' : ''}" data-part="${p.id}">${escapeHtml(p.title)}</button>`
+        ).join('');
+        tabsEl.innerHTML = allBtn + partBtns;
+      }
+
+      function matchesQuery(item, q) {
+        if (!q) return true;
+        const text = `${item.main} ${item.reading} ${item.ko} ${item.note || ''}`.toLowerCase();
+        return text.includes(q);
+      }
+
+      function renderWords() {
+        const q = query.trim().toLowerCase();
+        const container = document.getElementById('wordContainer');
+        let totalShown = 0;
+
+        const sections = PARTS.filter((p) => activePart === 'all' || p.id === activePart)
+          .map((part) => {
+            const matched = part.items.filter((item) => matchesQuery(item, q));
+            if (matched.length === 0) return '';
+            totalShown += matched.length;
+
+            const cardsHtml = matched
+              .map((item) => {
+                const readingHtml = item.reading
+                  ? ` <span class="jp-reading ${hideReading ? 'masked' : ''}">(${escapeHtml(item.reading)})</span>`
+                  : '';
+                const noteHtml = item.note ? `<div class="jp-note">${escapeHtml(item.note)}</div>` : '';
+                return `
+                  <div class="word-card" title="눌러서 가린 부분 확인하기">
+                    <div class="jp-side">
+                      <div class="jp-main">${escapeHtml(item.main)}${readingHtml}</div>
+                      ${noteHtml}
+                    </div>
+                    <div class="ko-side ${hideMeaning ? 'masked' : ''}">${escapeHtml(item.ko)}</div>
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <section class="part-section">
+                <div class="part-header">
+                  <h2 class="part-title">${escapeHtml(part.title)}</h2>
+                  <span class="part-count">${matched.length}개</span>
+                </div>
+                <div class="word-grid">${cardsHtml}</div>
+              </section>
+            `;
+          })
+          .filter(Boolean)
+          .join('');
+
+        document.getElementById('countBadge').textContent = `${totalShown}개`;
+        container.innerHTML = sections || '<div class="empty-state">검색 조건에 맞는 단어가 없어요.</div>';
+      }
+
+      document.getElementById('partTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.part-tab');
+        if (!btn) return;
+        activePart = btn.dataset.part;
+        renderTabs();
+        renderWords();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        query = e.target.value;
+        renderWords();
+      });
+
+      document.getElementById('hideReadingBtn').addEventListener('click', (e) => {
+        hideReading = !hideReading;
+        e.currentTarget.classList.toggle('active', hideReading);
+        renderWords();
+      });
+
+      document.getElementById('hideMeaningBtn').addEventListener('click', (e) => {
+        hideMeaning = !hideMeaning;
+        e.currentTarget.classList.toggle('active', hideMeaning);
+        renderWords();
+      });
+
+      document.getElementById('wordContainer').addEventListener('click', (e) => {
+        const card = e.target.closest('.word-card');
+        if (!card) return;
+        card.classList.toggle('revealed');
+      });
+
+      renderTabs();
+      renderWords();
+    })();
+  </script>
+</body>
+</html>
