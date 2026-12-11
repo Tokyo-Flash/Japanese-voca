@@ -720,6 +720,26 @@
         }
       }
 
+      async function validateToken(token) {
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (!res.ok) {
+          const messages = {
+            401: '토큰이 올바르지 않거나 만료되었습니다.',
+            403: '토큰 권한이 부족합니다. 저장소 Contents 읽기·쓰기 권한을 확인해 주세요.',
+            404: '토큰이 이 단어장 저장소에 접근할 수 없습니다.'
+          };
+          throw new Error(messages[res.status] || `GitHub 응답 오류 (${res.status})`);
+        }
+        const info = await res.json();
+        if (info && info.permissions && info.permissions.push === false) {
+          throw new Error('이 토큰에는 저장소 쓰기 권한이 없습니다.');
+        }
+        return info;
+      }
+
       function safeGetStorage(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
       }
@@ -1221,6 +1241,7 @@
         errEl.textContent = '';
         try {
           const token = await decryptAdminBox(pw);
+          await validateToken(token);
           adminToken = token;
           isAdmin = true;
           safeSetStorage(TOKEN_KEY, token);
